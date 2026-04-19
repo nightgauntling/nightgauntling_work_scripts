@@ -1,5 +1,5 @@
 # nightgauntling_work_scripts
-Handy scripts for past or current work. Only parts that can be publicly shared. 
+Handy scripts for past or current work. Only parts that can be publicly shared. I collected these in a past work environment to provide options and documentation for troubleshooting for my team members that were less familiar with SSH and other tools. 
 
 # python-dhcp-leases
 
