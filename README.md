@@ -1,16 +1,48 @@
-# nightgauntling_work_scripts
-Handy scripts for past or current work. Only parts that can be publicly shared. I collected these in a past work environment to provide options and documentation for troubleshooting for my team members that were less familiar with SSH and other tools. 
+# DHCP Lease Report
 
-# python-dhcp-leases
+A small Python utility for parsing ISC DHCP lease files and printing a readable report of currently active leases.
 
-Python script to get DHCP leases
+## Purpose
 
-The original script can be found here:
-https://askubuntu.com/a/553387/1360030
+This script was used to make DHCP lease information easier to read during troubleshooting and network verification work. It parses the DHCP lease database, selects active leases, sorts them by IP address, and prints a formatted table showing:
 
-I've changed a few things so it's a bit prettier and works with CentOS
-If you want to change this code so it works with Debian-based systems,
-you just need to change line 236 back to this:
-myfile = open('/var/lib/dhcp/dhcpd.leases', 'r')
+- IP address
+- MAC address
+- remaining lease time
+- client hostname
 
-Proper thanks and credit goes to Canadian Luke for sharing the original scrpt.
+## Background / Attribution
+
+This project is based on an original script shared by Canadian Luke on Ask Ubuntu.
+
+A later cleaned-up version was distributed by Cory Hilliard.
+
+My contribution was adapting that version for practical use in my environment by:
+
+- adding an easy Debian/Ubuntu vs CentOS file-path toggle
+- improving the printed report formatting
+- widening and aligning the hostname column for readability
+- preserving attribution and documenting the environment-specific changes
+
+## Features
+
+- Parses ISC DHCP lease files
+- Filters to active leases only
+- Sorts active leases by IP address
+- Displays readable tabular output
+- Supports Debian/Ubuntu and CentOS-style lease file locations
+
+## Supported lease file locations
+
+Debian / Ubuntu:
+`/var/lib/dhcp/dhcpd.leases`
+
+CentOS:
+`/var/lib/dhcpd/dhcpd.leases`
+
+## Usage
+
+Run with Python 3:
+
+```bash
+python3 dhcp_lease_report.py
